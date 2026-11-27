@@ -1,0 +1,24 @@
+{
+  "name": "toolshop-playwright",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript test automation for the Toolshop demo app",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tamas-csendes-qa/toolshop-playwright.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tamas-csendes-qa/toolshop-playwright/issues"
+  },
+  "homepage": "https://github.com/tamas-csendes-qa/toolshop-playwright#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10"
+  }
+}
