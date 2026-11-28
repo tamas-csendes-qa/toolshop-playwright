@@ -5,6 +5,6 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
     { name: 'Home', path: '/' },
-    { name: 'Contact', path: 'contact' },
+    { name: 'Contact', path: '/contact' },
     { name: 'Sign in', path: '/auth/login' },
 ];

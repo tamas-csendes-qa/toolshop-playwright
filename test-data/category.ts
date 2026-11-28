@@ -8,5 +8,5 @@ export const categories: Category[] = [
     { name: 'Power Tools', path: '/category/power-tools' },
     { name: 'Other', path: '/category/other' },
     { name: 'Special Tools', path: '/category/special-tools' },
-    { name: 'Rentals', path: 'rentals' },
+    { name: 'Rentals', path: '/rentals' },
 ];
