@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "Playwright + TypeScript test automation for the Toolshop demo app",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tamas-csendes-qa/toolshop-playwright.git"
@@ -19,6 +22,7 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "prettier": "^3.10.1"
   }
 }
