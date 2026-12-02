@@ -1,6 +1,6 @@
 export interface Category {
   name: string;
-  slug: string;
+  slug?: string;
 }
 
 export interface Brand {
