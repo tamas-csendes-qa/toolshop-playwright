@@ -53,7 +53,31 @@ test.describe('Products API', () => {
 
     expect(products.length).toBeGreaterThan(0);
 
-    const nonMatching = products.filter((p) => !p.name.toLocaleLowerCase().includes(query));
+    const nonMatching = products.filter((p) => !p.name.toLowerCase().includes(query));
     expect(nonMatching).toEqual([]);
+  });
+
+  test('search results belong to the searched category', async ({ request }) => {
+    const query = 'pliers';
+    const response = await request.get(`${process.env.API_URL}/products/search?q=${query}`);
+    expect(response.ok()).toBe(true);
+
+    const body: ProductsResponse = await response.json();
+    const products = body.data;
+
+    expect(products.length).toBeGreaterThan(0);
+
+    const counts = products.reduce(
+      (acc, p) => {
+        const key = p.category.name;
+        acc[key] = (acc[key] ?? 0) + 1;
+        return acc;
+      },
+      {} as Record<string, number>,
+    );
+
+    expect(Object.keys(counts)).toEqual(['Pliers']);
+
+    expect(counts['Pliers']).toBe(products.length);
   });
 });
