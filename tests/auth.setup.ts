@@ -4,15 +4,28 @@ import path from 'path';
 
 const authFile = 'playwright/.auth/customer.json';
 
-setup('authenticate as customer', async ({ page }) => {
-  await page.goto('/auth/login');
-  await page.getByLabel('Email address').fill(process.env.CUSTOMER_EMAIL!);
-  await page.getByRole('textbox', { name: 'Password' }).fill(process.env.CUSTOMER_PASSWORD!);
-  await page.getByRole('button', { name: 'Login' }).click();
+setup('authenticate as customer via API', async ({ request }) => {
+  const response = await request.post(`${process.env.API_URL}/users/login`, {
+    data: {
+      email: process.env.CUSTOMER_EMAIL,
+      password: process.env.CUSTOMER_PASSWORD,
+    },
+  });
+  expect(response.ok()).toBe(true);
 
-  await expect(page).toHaveURL('/account');
-  await expect(page.getByRole('heading', { name: 'My account' })).toBeVisible();
+  const { access_token } = await response.json();
+  expect(access_token).toBeTruthy();
+
+  const storageState = {
+    cookies: [],
+    origins: [
+      {
+        origin: process.env.BASE_URL!,
+        localStorage: [{ name: 'auth-token', value: access_token }],
+      },
+    ],
+  };
 
   fs.mkdirSync(path.dirname(authFile), { recursive: true });
-  await page.context().storageState({ path: authFile });
+  fs.writeFileSync(authFile, JSON.stringify(storageState, null, 2));
 });
