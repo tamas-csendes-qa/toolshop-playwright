@@ -1,17 +1,23 @@
 import { test, expect } from '@playwright/test';
+import { Header } from '../pages/components/Header';
 
 test.describe('Smoke', () => {
   test('home page loads', async ({ page }) => {
+    const header = new Header(page);
+
     await page.goto('/');
 
     await expect(page).toHaveTitle(/Practice Software Testing/);
-    await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
+
+    await expect(header.signInLink()).toBeVisible();
   });
 
   test('sign in link opens the login page', async ({ page }) => {
+    const header = new Header(page);
+
     await page.goto('/');
 
-    await page.getByRole('link', { name: 'Sign in' }).click();
+    await header.signInLink().click();
 
     await expect(page).toHaveURL(/\/auth\/login/);
   });
