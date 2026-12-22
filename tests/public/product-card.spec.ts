@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ProductGrid } from '../pages/components/ProductGrid';
+import { ProductGrid } from '../../pages/components/ProductGrid';
 
 test('the card shows the price and the img', async ({ page }) => {
   const grid = new ProductGrid(page);

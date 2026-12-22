@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { navLinks } from '../test-data/navigation';
-import { Header } from '../pages/components/Header';
+import { navLinks } from '../../test-data/navigation';
+import { Header } from '../../pages/components/Header';
 
 test.describe('Navigation', () => {
   for (const link of navLinks) {

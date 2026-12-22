@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { Header } from '../pages/components/Header';
+import { Header } from '../../pages/components/Header';
 
 test.describe('Smoke', () => {
   test('home page loads', async ({ page }) => {

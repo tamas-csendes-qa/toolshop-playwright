@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { categories } from '../test-data/category';
-import { Header } from '../pages/components/Header';
+import { categories } from '../../test-data/category';
+import { Header } from '../../pages/components/Header';
 
 test.describe('Categories', () => {
   for (const category of categories) {

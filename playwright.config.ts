@@ -40,21 +40,31 @@ export default defineConfig({
   projects: [
     { name: 'setup', testMatch: /.*\.setup\.ts/ },
 
+    { name: 'api', testMatch: /api\/.*\.spec\.ts/ },
+
     {
       name: 'chromium',
+      testMatch: /public\/.*\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
-      dependencies: ['setup'],
     },
-
     {
       name: 'firefox',
+      testMatch: /public\/.*\.spec\.ts/,
       use: { ...devices['Desktop Firefox'] },
-      dependencies: ['setup'],
+    },
+    {
+      name: 'webkit',
+      testMatch: /public\/.*\.spec\.ts/,
+      use: { ...devices['Desktop Safari'] },
     },
 
     {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      name: 'chromium-logged-in',
+      testMatch: /logged-in\/.*\.spec\.ts/,
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: 'playwright/.auth/customer.json',
+      },
       dependencies: ['setup'],
     },
 
