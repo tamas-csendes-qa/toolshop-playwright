@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { ProductGrid } from '../../pages/components/ProductGrid';
-import { ProductsResponse } from '../../types/product';
+import { getProducts } from '../../helpers/products-api';
 
 test('the card shows the price and the img', async ({ page }) => {
   const grid = new ProductGrid(page);
@@ -13,13 +13,7 @@ test('the card shows the price and the img', async ({ page }) => {
 });
 
 test('the in stock card does not show the label', async ({ request, page }) => {
-  const response = await request.get(`${process.env.API_URL}/products`);
-  expect(response.ok()).toBe(true);
-
-  const body: ProductsResponse = await response.json();
-  const products = body.data;
-
-  expect(products.length).toBeGreaterThan(0);
+  const products = await getProducts(request, '/products');
 
   const inStock = products.find((p) => p.in_stock);
 
@@ -36,13 +30,7 @@ test('the in stock card does not show the label', async ({ request, page }) => {
 });
 
 test('out of stock product card shows the label', async ({ request, page }) => {
-  const response = await request.get(`${process.env.API_URL}/products`);
-  expect(response.ok()).toBe(true);
-
-  const body: ProductsResponse = await response.json();
-  const products = body.data;
-
-  expect(products.length).toBeGreaterThan(0);
+  const products = await getProducts(request, '/products');
 
   const outOfStock = products.find((p) => !p.in_stock);
 
