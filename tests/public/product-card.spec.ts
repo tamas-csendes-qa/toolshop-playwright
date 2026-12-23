@@ -12,12 +12,26 @@ test('the card shows the price and the img', async ({ page }) => {
   await expect(productCard.image()).toBeVisible();
 });
 
-test('the in stock card does not show the label', async ({ page }) => {
-  const grid = new ProductGrid(page);
+test('the in stock card does not show the label', async ({ request, page }) => {
+  const response = await request.get(`${process.env.API_URL}/products`);
+  expect(response.ok()).toBe(true);
+
+  const body: ProductsResponse = await response.json();
+  const products = body.data;
+
+  expect(products.length).toBeGreaterThan(0);
+
+  const inStock = products.find((p) => p.in_stock);
+
+  if (!inStock) {
+    test.skip(true, 'No in stock product on the first page');
+    return;
+  }
 
   await page.goto('/');
-
-  const productCard = grid.productCard('Pliers');
+  const grid = new ProductGrid(page);
+  const productCard = grid.productCard(inStock.name);
+  await expect(productCard.name()).toHaveText(inStock.name);
   await expect(productCard.outOfStockLabel()).toBeHidden();
 });
 
