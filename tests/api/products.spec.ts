@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import { ProductsResponse } from '../../types/product';
-import { request } from 'http';
 
 interface SortCase {
   order: 'asc' | 'desc';
