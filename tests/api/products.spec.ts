@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ProductsResponse } from '../../types/product';
+import { getProducts } from '../../helpers/products-api';
 
 interface SortCase {
   order: 'asc' | 'desc';
@@ -13,27 +13,14 @@ const sortCases: SortCase[] = [
 
 test.describe('Products API', () => {
   test('returns products with positive prices', async ({ request }) => {
-    const response = await request.get(`${process.env.API_URL}/products`);
-    expect(response.ok()).toBe(true);
+    const products = await getProducts(request, '/products');
 
-    const body: ProductsResponse = await response.json();
-    const products = body.data;
-
-    expect(products.length).toBeGreaterThan(0);
     expect(products.every((p) => p.price > 0)).toBe(true);
   });
 
   for (const sortCase of sortCases) {
     test(`sort products by ${sortCase.order} prices`, async ({ request }) => {
-      const response = await request.get(
-        `${process.env.API_URL}/products?sort=price,${sortCase.order}`,
-      );
-      expect(response.ok()).toBe(true);
-
-      const body: ProductsResponse = await response.json();
-      const products = body.data;
-
-      expect(products.length).toBeGreaterThan(0);
+      const products = await getProducts(request, `/products?sort=price,${sortCase.order}`);
 
       const prices = products.map((p) => p.price);
       const expected = [...prices].sort(sortCase.compare);
@@ -44,13 +31,8 @@ test.describe('Products API', () => {
 
   test('search returns only matching products', async ({ request }) => {
     const query = 'pliers';
-    const response = await request.get(`${process.env.API_URL}/products/search?q=${query}`);
-    expect(response.ok()).toBe(true);
 
-    const body: ProductsResponse = await response.json();
-    const products = body.data;
-
-    expect(products.length).toBeGreaterThan(0);
+    const products = await getProducts(request, `/products/search?q=${query}`);
 
     const nonMatching = products.filter((p) => !p.name.toLowerCase().includes(query));
     expect(nonMatching).toEqual([]);
@@ -58,13 +40,7 @@ test.describe('Products API', () => {
 
   test('search results belong to the searched category', async ({ request }) => {
     const query = 'pliers';
-    const response = await request.get(`${process.env.API_URL}/products/search?q=${query}`);
-    expect(response.ok()).toBe(true);
-
-    const body: ProductsResponse = await response.json();
-    const products = body.data;
-
-    expect(products.length).toBeGreaterThan(0);
+    const products = await getProducts(request, `/products/search?q=${query}`);
 
     const counts = products.reduce(
       (acc, p) => {
