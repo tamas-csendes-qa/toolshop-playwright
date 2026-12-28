@@ -2,13 +2,15 @@ import { test, expect } from '@playwright/test';
 import { ProductGrid } from '../../pages/components/ProductGrid';
 import { getProducts } from '../../helpers/products-api';
 
-test('the card shows the price and the img', async ({ page }) => {
+test('the card shows the price and the image', async ({ request, page }) => {
   const grid = new ProductGrid(page);
+  const products = await getProducts(request, '/products');
+  const firstProduct = products[0];
 
   await page.goto('/');
 
-  const productCard = grid.productCard('Claw Hammer with Shock Reduction Grip');
-  await expect(productCard.price()).toHaveText('$13.41');
+  const productCard = grid.productCard(firstProduct.name);
+  await expect(productCard.price()).toHaveText(`$${firstProduct.price.toFixed(2)}`);
   await expect(productCard.image()).toBeVisible();
 });
 
